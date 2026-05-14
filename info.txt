@@ -1,0 +1,862 @@
+# AI UI Builder Challenge
+
+## Contexto
+
+En este challenge queremos construir una versión simplificada de una herramienta inspirada en productos como v0.
+
+La idea es que una persona pueda escribir una descripción en lenguaje natural y que la aplicación genere una interfaz visual a partir de ese prompt usando una IA real.
+
+A diferencia de un generador basado en templates fijos, en este challenge la IA debe devolver código de interfaz para que la aplicación lo renderice como una preview.
+
+No buscamos construir una copia completa de v0. El objetivo es crear una experiencia simple de generación de interfaces donde podamos evaluar criterio técnico, arquitectura frontend, arquitectura backend, integración con IA, manejo de estados, renderizado dinámico y calidad de implementación.
+
+---
+
+## Stack requerido
+
+El proyecto debe estar construido con:
+
+- Frontend: React
+- Backend: NestJS
+- Lenguaje: TypeScript
+
+El candidato puede elegir herramientas complementarias como:
+
+- Vite, Next.js o similar para el frontend
+- Tailwind, CSS Modules, Styled Components o CSS plano para estilos
+- OpenAI, Anthropic, Gemini, Groq, Mistral, Ollama local u otro proveedor de IA
+- Librerías para renderizado seguro, sandboxing o preview de código
+- Herramientas de validación y sanitización si las considera necesarias
+
+---
+
+## Objetivo general
+
+Construir una aplicación web donde el usuario pueda:
+
+1. Escribir un prompt describiendo una interfaz.
+2. Enviar ese prompt desde el frontend hacia un backend en NestJS.
+3. Desde NestJS, llamar a un proveedor de IA.
+4. Recibir código generado por la IA.
+5. Renderizar visualmente ese código en una preview dentro de React.
+6. Permitir regenerar el resultado.
+7. Ver un historial de generaciones anteriores.
+
+---
+
+# Parte 1: Live Coding
+
+Durante la entrevista vamos a trabajar sobre una versión inicial de la aplicación.
+
+La idea del live coding no es terminar todo el producto, sino ver cómo pensás la estructura inicial, cómo separás responsabilidades y cómo prepararías la app para integrarse con una IA que devuelve código renderizable.
+
+---
+
+## Objetivo del live coding
+
+Construir la base de una aplicación tipo AI UI Builder.
+
+La app debe tener:
+
+- Un textarea para escribir un prompt.
+- Un botón Generate.
+- Una sección de preview.
+- Un estado de loading.
+- Un estado de error.
+- Una función o servicio preparado para pedirle al backend la generación de la interfaz.
+- Un endpoint inicial en NestJS preparado para recibir el prompt.
+
+Durante el live coding se puede usar una respuesta mockeada si no hay tiempo suficiente para conectar una IA real, pero la estructura debe estar pensada para reemplazar ese mock por una llamada real.
+
+---
+
+## Ejemplos de prompts
+
+```txt
+Create a landing page for an AI course for entrepreneurs.
+```
+
+```txt
+Create a modern landing page for a personal finance app.
+```
+
+```txt
+Create an event page for a technology meetup about artificial intelligence.
+```
+
+```txt
+Create a landing page for a 3D printing academy.
+```
+
+```txt
+Create a pricing section for a SaaS product with three plans.
+```
+
+---
+
+## Comportamiento esperado
+
+El usuario escribe un prompt como:
+
+```txt
+Create a landing page for an AI course for entrepreneurs.
+```
+
+La aplicación debería pedirle a una IA que genere código de interfaz para representar esa landing page.
+
+Luego, ese código debe renderizarse en una preview visual.
+
+La preview podría incluir, por ejemplo:
+
+- Hero section
+- Título principal
+- Subtítulo
+- Botones de acción
+- Secciones de beneficios
+- Cards
+- Footer simple
+
+No alcanza con mostrar el código como texto. La aplicación debe intentar renderizar el resultado visualmente.
+
+---
+
+# Parte 2: Take Home Challenge
+
+Luego del live coding, la idea es continuar el ejercicio en casa y convertirlo en una versión más completa del producto.
+
+---
+
+## Objetivo de la tarea
+
+Construir una aplicación funcional que permita generar interfaces visuales usando una IA real.
+
+La aplicación debe comportarse como una versión simplificada de v0:
+
+- El usuario describe lo que quiere construir.
+- El frontend envía ese prompt al backend.
+- El backend llama a una IA.
+- La IA devuelve código de interfaz.
+- El backend devuelve ese código al frontend.
+- El frontend renderiza una preview visual.
+- El usuario puede regenerar el resultado.
+- El usuario puede consultar generaciones anteriores.
+
+---
+
+# Requisitos obligatorios
+
+## 1. Frontend en React
+
+El frontend debe estar construido con React y TypeScript.
+
+Debe incluir:
+
+- Pantalla principal para escribir el prompt.
+- Botón para generar la interfaz.
+- Preview visual del resultado generado.
+- Vista opcional del código generado.
+- Estados de loading, error y resultado.
+- Historial de generaciones.
+
+---
+
+## 2. Backend en NestJS
+
+El backend debe estar construido con NestJS y TypeScript.
+
+Debe incluir al menos:
+
+- Un módulo relacionado con generación de interfaces.
+- Un controller para recibir requests desde el frontend.
+- Un service encargado de llamar a la IA.
+- Validación básica del request.
+- Manejo de errores.
+- Uso de variables de entorno para configurar la API key del proveedor de IA.
+
+---
+
+## 3. Integración con IA real
+
+La aplicación debe conectarse con un proveedor de IA real.
+
+Podés usar el proveedor que prefieras, por ejemplo:
+
+- OpenAI
+- Anthropic
+- Gemini
+- Groq
+- Mistral
+- Ollama local
+- Otro proveedor compatible
+
+La elección del proveedor queda a criterio del candidato.
+
+---
+
+## 4. No exponer API keys en el frontend
+
+La API key no debe estar hardcodeada ni expuesta en el cliente.
+
+La integración con IA debe hacerse desde el backend en NestJS.
+
+No es aceptable llamar directamente al proveedor de IA desde el navegador si eso implica exponer la API key.
+
+---
+
+## 5. Generación de código de interfaz
+
+La IA debe devolver código de interfaz que pueda ser renderizado por la aplicación.
+
+El candidato debe decidir cómo resolver este punto.
+
+Algunas alternativas posibles:
+
+- Generar un componente React.
+- Generar código TSX.
+- Generar HTML y CSS.
+- Generar una combinación controlada de markup y estilos.
+- Renderizar el resultado dentro de un iframe.
+- Usar un sandbox.
+- Usar una estrategia propia para transformar el código generado en una preview visual.
+
+La decisión queda a criterio del candidato.
+
+Se valorará que la solución tenga en cuenta seguridad, mantenibilidad y claridad.
+
+---
+
+## 6. Renderizado visual
+
+La aplicación debe renderizar visualmente la interfaz generada.
+
+No alcanza con mostrar el código en pantalla.
+
+La preview debería mostrar una interfaz visual real, por ejemplo:
+
+- Landing page
+- Hero section
+- Cards
+- Pricing section
+- Event page
+- Course page
+- Product page
+- Service page
+
+---
+
+## 7. Vista del código generado
+
+La aplicación debe permitir ver el código generado por la IA.
+
+Puede ser una sección simple debajo de la preview o una pestaña separada.
+
+Ejemplo de pestañas:
+
+- Preview
+- Code
+
+La vista de código debe ayudar a entender qué devolvió la IA.
+
+---
+
+## 8. Regeneración
+
+El usuario debe poder regenerar la interfaz a partir del mismo prompt.
+
+La app debería permitir:
+
+- Generar una primera versión.
+- Volver a generar una variante.
+- Reemplazar la preview actual con el nuevo resultado.
+
+---
+
+## 9. Historial de generaciones
+
+La aplicación debe mantener un historial de generaciones.
+
+El usuario debería poder:
+
+- Ver prompts generados anteriormente.
+- Ver una preview o referencia de cada generación.
+- Seleccionar una generación anterior.
+- Volver a mostrarla en la preview.
+- Ver el código generado de una generación anterior.
+
+El historial puede mantenerse en memoria o persistirse en localStorage.
+
+No es obligatorio usar base de datos.
+
+---
+
+## 10. Manejo de estados
+
+La aplicación debe manejar estados básicos:
+
+- Estado inicial.
+- Prompt vacío.
+- Generando.
+- Resultado generado.
+- Error al llamar al backend.
+- Error al llamar a la IA.
+- Respuesta vacía de la IA.
+- Código no renderizable.
+- Sin historial todavía.
+
+---
+
+## 11. Validación y manejo de errores
+
+Se espera que exista algún tipo de validación y manejo de errores.
+
+Puede validarse:
+
+- Que el prompt no esté vacío.
+- Que el request recibido por NestJS tenga datos válidos.
+- Que la IA devuelva contenido.
+- Que el frontend pueda manejar errores de renderizado.
+- Que el usuario reciba un mensaje claro cuando algo falle.
+
+Se valorará especialmente si el candidato contempla qué pasa cuando la IA devuelve código inválido o incompleto.
+
+---
+
+## 12. Seguridad
+
+Como la aplicación trabaja con código generado por IA, se espera que el candidato piense cómo renderizarlo de forma razonablemente segura.
+
+No hay una única solución correcta.
+
+Se valorará que el candidato pueda explicar:
+
+- Cómo renderiza el código generado.
+- Qué riesgos tiene esa estrategia.
+- Qué limitaciones tiene su implementación.
+- Qué haría para mejorar la seguridad en una versión productiva.
+
+No es obligatorio construir un sandbox perfecto, pero sí se espera criterio técnico sobre el problema.
+
+---
+
+## 13. TypeScript
+
+Todo el proyecto debe estar desarrollado con TypeScript.
+
+Se valorará especialmente:
+
+- Buen tipado.
+- Interfaces claras.
+- Evitar any innecesarios.
+- Tipado de props.
+- Tipado de DTOs en NestJS.
+- Tipado del contrato entre frontend y backend.
+
+---
+
+## 14. README
+
+El repositorio debe incluir un README con:
+
+- Descripción del proyecto.
+- Stack utilizado.
+- Instrucciones para instalar dependencias.
+- Instrucciones para correr frontend y backend.
+- Variables de entorno necesarias.
+- Explicación de decisiones técnicas.
+- Explicación de cómo se renderiza el código generado.
+- Limitaciones conocidas.
+- Qué mejorarías con más tiempo.
+
+---
+
+# Flujo esperado
+
+El flujo recomendado es:
+
+```txt
+User Prompt
+   ↓
+React Frontend
+   ↓
+NestJS API
+   ↓
+AI Provider
+   ↓
+Generated UI Code
+   ↓
+NestJS response
+   ↓
+React Preview Renderer
+   ↓
+Visual Preview
+```
+
+Esto permite separar responsabilidades:
+
+1. React maneja la experiencia de usuario.
+2. NestJS maneja la lógica de backend y la integración segura con IA.
+3. La IA interpreta el prompt y genera código de interfaz.
+4. El frontend resuelve cómo renderizar ese código.
+5. La app evita exponer credenciales en el cliente.
+
+---
+
+# Endpoint esperado
+
+El backend debería exponer un endpoint similar a:
+
+```txt
+POST /generate-ui
+```
+
+O bien:
+
+```txt
+POST /api/generate-ui
+```
+
+---
+
+## Request esperado
+
+```txt
+{
+  prompt: "Create a landing page for an AI course for entrepreneurs."
+}
+```
+
+---
+
+## Response esperada
+
+La respuesta debe incluir el código generado por la IA y la información mínima necesaria para que el frontend pueda mostrarlo.
+
+Ejemplo orientativo:
+
+```txt
+{
+  id: "generated-id",
+  prompt: "Create a landing page for an AI course for entrepreneurs.",
+  code: "<generated-ui-code>",
+  createdAt: "2026-05-08T15:00:00.000Z"
+}
+```
+
+El formato exacto puede variar según la solución elegida por el candidato.
+
+---
+
+# Ejemplo de prompt para la IA
+
+El backend puede usar un prompt similar a este:
+
+```txt
+You are an AI UI generation assistant.
+
+Your task is to generate UI code based on the user's prompt.
+
+Generate a clean, modern, responsive interface.
+
+Rules:
+- Return only the UI code.
+- Do not include explanations.
+- Do not include markdown.
+- Do not include comments unless they are necessary.
+- The generated interface should be visually complete.
+- Use semantic structure.
+- Keep the component self-contained.
+- Do not assume access to external files.
+- Do not include API calls.
+- Do not include authentication logic.
+- Do not include dangerous browser APIs.
+- Do not include script tags.
+- Do not include tracking code.
+- Do not include external CDN dependencies.
+```
+
+El candidato puede modificar este prompt según su implementación.
+
+---
+
+# Ejemplo de estructura generada
+
+La IA podría devolver código similar a:
+
+```tsx
+export default function GeneratedPage() {
+  return (
+    <main className="min-h-screen bg-slate-950 text-white">
+      <section className="mx-auto max-w-5xl px-6 py-20">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-cyan-300">
+          AI Course
+        </p>
+
+        <h1 className="max-w-3xl text-5xl font-bold tracking-tight">
+          AI for Entrepreneurs
+        </h1>
+
+        <p className="mt-6 max-w-2xl text-lg text-slate-300">
+          Learn how to use artificial intelligence to grow your business,
+          automate tasks and make better decisions.
+        </p>
+
+        <div className="mt-8 flex gap-4">
+          <button className="rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950">
+            Start learning
+          </button>
+
+          <button className="rounded-xl border border-slate-700 px-5 py-3 font-semibold">
+            View curriculum
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+}
+```
+
+Este ejemplo es solamente orientativo. El candidato puede elegir otra estrategia de generación y renderizado.
+
+---
+
+# Estructura sugerida del proyecto
+
+La estructura exacta puede variar, pero una posible organización sería:
+
+```txt
+root/
+  frontend/
+    src/
+      components/
+        PromptInput.tsx
+        GenerateButton.tsx
+        PreviewRenderer.tsx
+        CodeViewer.tsx
+        HistoryList.tsx
+        ErrorMessage.tsx
+        LoadingState.tsx
+
+      services/
+        generateUiApi.ts
+
+      types/
+        generatedUi.ts
+
+      App.tsx
+      main.tsx
+
+    package.json
+    .env.example
+
+  backend/
+    src/
+      generate-ui/
+        dto/
+          generate-ui.dto.ts
+        generate-ui.controller.ts
+        generate-ui.module.ts
+        generate-ui.service.ts
+
+      ai/
+        ai.module.ts
+        ai.service.ts
+
+      common/
+        types/
+          generated-ui.ts
+
+      app.module.ts
+      main.ts
+
+    package.json
+    .env.example
+
+  README.md
+```
+
+---
+
+# Variables de entorno
+
+El backend debe usar variables de entorno para configurar la IA.
+
+Ejemplo:
+
+```env
+AI_PROVIDER=openai
+AI_API_KEY=your_api_key_here
+AI_MODEL=gpt-4o-mini
+PORT=3000
+```
+
+El frontend puede usar una variable para apuntar al backend.
+
+Ejemplo:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+O la alternativa equivalente según la herramienta elegida.
+
+---
+
+# Requisitos opcionales
+
+Estos puntos no son obligatorios, pero suman valor:
+
+- Persistir historial en localStorage.
+- Agregar una vista de código con syntax highlighting.
+- Agregar selector de estilo visual antes de generar.
+- Agregar modo oscuro.
+- Agregar responsive design.
+- Agregar tests unitarios.
+- Agregar tests de backend.
+- Usar class-validator en los DTOs de NestJS.
+- Simular streaming de generación.
+- Mostrar pasos de generación.
+- Permitir editar el prompt y regenerar.
+- Permitir pedir cambios sobre la generación actual.
+- Permitir guardar varias versiones.
+- Agregar deploy.
+- Agregar loading skeletons.
+- Separar claramente el proveedor de IA para poder cambiarlo fácilmente.
+- Agregar Docker o Docker Compose.
+- Renderizar el resultado en un iframe aislado.
+- Agregar manejo de errores de compilación o renderizado.
+- Agregar una estrategia para sanitizar o limitar el código generado.
+- Agregar previews responsive: desktop, tablet y mobile.
+- Agregar opción para copiar el código generado.
+
+---
+
+# Criterios de evaluación
+
+## Funcionalidad
+
+Vamos a evaluar si:
+
+- La app permite escribir un prompt.
+- La app llama al backend.
+- El backend llama a una IA real.
+- La IA devuelve código de interfaz.
+- La app renderiza una preview visual.
+- La app permite ver el código generado.
+- La app permite regenerar.
+- La app maneja errores.
+- La app mantiene historial.
+
+---
+
+## Frontend
+
+Vamos a evaluar:
+
+- Uso correcto de React.
+- Manejo claro de estado.
+- Componentes reutilizables.
+- Separación de responsabilidades.
+- Tipado de props.
+- Renderizado visual claro.
+- Manejo de loading y errores.
+- Manejo de historial.
+- Claridad de la preview.
+- Claridad de la vista de código.
+
+---
+
+## Backend
+
+Vamos a evaluar:
+
+- Uso correcto de NestJS.
+- Organización en módulos, controllers y services.
+- Uso de DTOs.
+- Validación de requests.
+- Manejo de errores.
+- Uso seguro de variables de entorno.
+- Separación entre controller, service de generación y service de IA.
+- Facilidad para cambiar el proveedor de IA.
+
+---
+
+## Integración con IA
+
+Vamos a evaluar si:
+
+- La llamada a IA está bien encapsulada.
+- La API key no está expuesta en el frontend.
+- El prompt enviado a la IA es claro.
+- La app maneja respuestas vacías o inválidas.
+- El contrato entre backend y frontend está bien definido.
+- El resultado generado puede renderizarse visualmente.
+
+---
+
+## Renderizado de código generado
+
+Vamos a evaluar:
+
+- Cómo se renderiza el código generado.
+- Qué estrategia se usa para mostrar la preview.
+- Cómo se manejan errores de renderizado.
+- Qué tan aislado está el código generado.
+- Qué limitaciones tiene la solución.
+- Qué riesgos fueron considerados.
+
+---
+
+## Seguridad
+
+Vamos a evaluar si el candidato puede explicar:
+
+- Riesgos de renderizar código generado por IA.
+- Cómo su solución reduce esos riesgos.
+- Qué decisiones tomó para evitar exponer credenciales.
+- Qué haría en una versión productiva.
+- Qué cosas decidió no resolver por alcance.
+
+---
+
+## Calidad de código
+
+Vamos a evaluar:
+
+- Separación de responsabilidades.
+- Componentes claros.
+- Buen uso de TypeScript.
+- Nombres claros.
+- Código fácil de leer.
+- Ausencia de lógica innecesariamente compleja.
+- Manejo adecuado de errores.
+- Posibilidad de evolucionar el producto fácilmente.
+
+---
+
+## UX/UI
+
+Vamos a evaluar:
+
+- Claridad de la interfaz.
+- Preview visual entendible.
+- Estados de loading claros.
+- Mensajes de error útiles.
+- Diseño prolijo.
+- Responsive design, si fue implementado.
+- Facilidad para regenerar.
+- Facilidad para ver el código generado.
+- Facilidad para navegar el historial.
+
+---
+
+## Criterio técnico
+
+Vamos a evaluar:
+
+- Cómo se separa frontend y backend.
+- Cómo se encapsula la integración con IA.
+- Cómo se maneja el historial.
+- Cómo se podría escalar la solución.
+- Qué tan fácil sería reemplazar el proveedor de IA.
+- Qué tan clara es la comunicación entre frontend y backend.
+- Cómo se resuelve el problema de renderizar código dinámico.
+
+---
+
+## Comunicación
+
+Vamos a evaluar:
+
+- README claro.
+- Instrucciones completas.
+- Explicación de decisiones técnicas.
+- Explicación de cómo se renderiza el código generado.
+- Explicación de limitaciones.
+- Mejoras futuras bien identificadas.
+
+---
+
+# Qué no esperamos
+
+No es necesario incluir:
+
+- Autenticación.
+- Base de datos.
+- Sistema de usuarios.
+- Pagos.
+- Dashboard administrativo.
+- Deploy obligatorio.
+- Editor drag and drop.
+- Una copia completa de v0.
+- Un sandbox perfecto de producción.
+- Edición visual avanzada del código generado.
+
+---
+
+# Qué sí valoramos
+
+Valoramos especialmente:
+
+- Una solución simple pero sólida.
+- Código claro.
+- Buen criterio de arquitectura.
+- Buen manejo de la IA.
+- Separación entre frontend, backend, AI service y preview renderer.
+- Una experiencia visual agradable.
+- Buena comunicación en el README.
+- Pensamiento de producto.
+- Criterio sobre seguridad al renderizar código generado.
+- Claridad para explicar trade-offs.
+
+---
+
+# Posibles mejoras futuras
+
+Al final del README, agregá una sección indicando qué mejorarías si tuvieras más tiempo.
+
+Ejemplos:
+
+```md
+## Mejoras futuras
+
+- Permitir pedir cambios sobre la generación actual.
+- Agregar un editor visual más avanzado.
+- Agregar drag and drop.
+- Exportar el resultado como HTML.
+- Exportar el resultado como React components.
+- Agregar autenticación.
+- Guardar proyectos en base de datos.
+- Agregar streaming de generación.
+- Permitir elegir estilo visual antes de generar.
+- Agregar templates de referencia para guiar a la IA.
+- Agregar tests de integración.
+- Agregar Docker Compose.
+- Mejorar el aislamiento del código generado.
+- Agregar sandbox más seguro para la preview.
+- Agregar manejo de errores de compilación.
+- Agregar previews responsive para desktop, tablet y mobile.
+```
+
+---
+
+# Objetivo final
+
+El objetivo de este challenge es evaluar cómo construirías una versión inicial de un producto de generación de interfaces con IA.
+
+Nos interesa ver cómo resolvés:
+
+- Entrada del usuario.
+- Comunicación frontend-backend.
+- Llamada segura a una IA.
+- Prompt engineering básico.
+- Generación de código de interfaz.
+- Renderizado dinámico.
+- Manejo de errores de generación.
+- Manejo de errores de renderizado.
+- Estado de la aplicación.
+- Componentización.
+- Experiencia de usuario.
+- Extensibilidad del sistema.
+- Criterio técnico sobre seguridad.
+
+No buscamos una app enorme. Buscamos una solución clara, funcional, bien pensada y fácil de evolucionar.
